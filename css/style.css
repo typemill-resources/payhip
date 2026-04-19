@@ -1,0 +1,27 @@
+/* Wrapper: no visual styles */
+.payhip-tm {
+    display: block;
+}
+
+/* Buy button – structure only */
+.payhip-tm .payhip-buy-button {
+    text-decoration: none !important;
+    font-size:13px;
+}
+
+/* Optional: better hover feedback without color override */
+.payhip-tm .payhip-buy-button:hover {
+    opacity: 0.9;
+}
+
+/* Simple link mode */
+.payhip-link {
+    font-weight: 600;
+}
+
+/* Embedded checkout */
+.payhip-embed iframe {
+    width: 100%;
+    min-height: 700px;
+    border: none;
+}

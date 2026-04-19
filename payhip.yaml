@@ -1,0 +1,63 @@
+name: Payhip
+version: 1.0.0
+description: Integrate Payhip with shortcodes and sell products on your Typemill page
+author: Sebastian Schürmann
+homepage: https://typemill.net
+license: MAKER
+
+forms:
+  fields:
+
+    explain:
+      type: paragraph
+      description: 'Use the shortcode in the visual editor or add it manually with [:payhip product="WKTrc" mode="button" text="Buy now" :]. Options for mode are "button", "link", "page".'
+
+    defaults:
+      type: fieldset
+      legend: "Defaults"
+      fields:
+
+        mode:
+          type: select
+          label: "Default Mode"
+          options:
+            link: "Link"
+            button: "Button"
+            page: "Embedded Page"
+
+        buttontext:
+          type: text
+          label: "Default Button Text"
+          placeholder: "Buy now"
+
+    style:
+      type: fieldset
+      legend: "Button Style"
+      fields:
+
+        button_bg:
+          type: color
+          label: "Background Color"
+          default: "#2563eb"
+
+        button_text:
+          type: color
+          label: "Text Color"
+          default: "#ffffff"
+
+        button_border:
+          type: color
+          label: "Border Color"
+          default: "#1e40af"
+
+        button_radius:
+          type: text
+          label: "Border Radius"
+          placeholder: "4px"
+          default: "4px"
+
+        button_padding:
+          type: text
+          label: "Padding"
+          placeholder: "0.6em 1.2em"
+          default: "0.6em 1.2em"
