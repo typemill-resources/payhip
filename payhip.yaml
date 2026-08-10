@@ -1,8 +1,9 @@
 name: Payhip
-version: 1.0.0
+version: 1.1.0
 description: Integrate Payhip with shortcodes and sell products on your Typemill page
-author: Sebastian Schürmann
+author: Sebastian Schürmanns
 homepage: https://typemill.net
+repo: https://github.com/typemill-resources/payhip
 license: MAKER
 
 forms:
@@ -20,6 +21,7 @@ forms:
         mode:
           type: select
           label: "Default Mode"
+          default: "button"
           options:
             link: "Link"
             button: "Button"

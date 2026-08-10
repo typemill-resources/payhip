@@ -27,7 +27,7 @@ class payhip extends Plugin
     {
         $settings = $this->getPluginSettings();
 
-        if (!$settings['active']) 
+        if (!($settings['active'] ?? false)) 
         {
             return;
         }
@@ -94,14 +94,14 @@ class payhip extends Plugin
         $class = '';
         if (!empty($params['class']))
         {
-            $class = preg_replace('/[^a-zA-Z0-9\-_ ]/', '', $params['class']);
+            $class = trim(preg_replace('/[^a-zA-Z0-9\-_ ]/', '', $params['class']));
         }
 
         /* editor placeholder */
         if ($this->adminroute || $this->route === 'api/v1/block')
         {
             $shortcode->setData(
-                '<div><p>[: Payhip product="' . $productId . '" mode="' . $mode . '" :]</p></div>'
+                '<div><p>[:payhip product="' . $productId . '" mode="' . $mode . '" :]</p></div>'
             );
             return;
         }
@@ -113,7 +113,7 @@ class payhip extends Plugin
         {
 
             case 'link':
-                $html = '<a class="payhip-link ' . $class . '" href="' . $url . '" target="_blank" rel="noopener">'
+                $html = '<a class="payhip-link ' . $class . '" href="' . htmlspecialchars($url) . '" target="_blank" rel="noopener">'
                       . htmlspecialchars($text)
                       . '</a>';
                 break;
@@ -136,17 +136,17 @@ class payhip extends Plugin
                     $this->addJS('https://payhip.com/payhip.js');
                     $this->addCSS('/payhip/css/style.css');
 
-                    $bg     = $settings['button_bg']     ?? '#60B044';
-                    $text   = $settings['button_text']   ?? '#ffffff';
-                    $border = $settings['button_border'] ?? '#5CA941';
-                    $radius = $settings['button_radius'] ?? '5px';
-                    $pad    = $settings['button_padding'] ?? '9px 15px';
+                    $bg         = $this->validateCssColor($settings['button_bg'] ?? '', '#2563eb');
+                    $textColor  = $this->validateCssColor($settings['button_text'] ?? '', '#ffffff');
+                    $border     = $this->validateCssColor($settings['button_border'] ?? '', '#1e40af');
+                    $radius     = $this->validateCssLength($settings['button_radius'] ?? '', '4px');
+                    $pad        = $this->validateCssLength($settings['button_padding'] ?? '', '0.6em 1.2em');
 
                     $css = '
                     .payhip-tm .payhip-buy-button {
                         background-color: ' . $bg . ' !important;
                         background-image: none !important;
-                        color: ' . $text . ' !important;
+                        color: ' . $textColor . ' !important;
                         border-color: ' . $border . ' !important;
                         border-radius: ' . $radius . ' !important;
                         padding: ' . $pad . ' !important;
@@ -165,5 +165,33 @@ class payhip extends Plugin
         }
 
         $shortcode->setData($html);
+    }
+
+    private function validateCssColor(string $value, string $default): string
+    {
+        if (preg_match('/^#([0-9A-Fa-f]{3}){1,2}$/', $value))
+        {
+            return $value;
+        }
+        return $default;
+    }
+
+    private function validateCssLength(string $value, string $default): string
+    {
+        $tokens = preg_split('/\s+/', trim($value));
+        if (empty($tokens))
+        {
+            return $default;
+        }
+
+        foreach ($tokens as $token)
+        {
+            if (!preg_match('/^((\d+(\.\d+)?)(px|em|rem|ex|ch|vw|vh|vmin|vmax|%|cm|mm|in|pt|pc)|0(\.0+)?)$/', $token))
+            {
+                return $default;
+            }
+        }
+
+        return $value;
     }
 }
